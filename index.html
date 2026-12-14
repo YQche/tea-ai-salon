@@ -2,349 +2,642 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>煮茶论 AI · 第二期｜一款茶，七个平台</title>
-<meta name="description" content="带一款你自己的茶来，走的时候它已经能发了。12 席茶会，2026 年 X 月 X 日，茶室围坐，不讲概念，当场动手。">
-<meta property="og:title" content="煮茶论 AI · 第二期｜一款茶，七个平台">
-<meta property="og:description" content="带一款你自己的茶来，走的时候它已经能发了。">
-<meta name="theme-color" content="#efe7d7">
+<meta name="description" content="12 席茶会 · 带一款你自己的茶来，走的时候它已经能发了。">
+<meta name="theme-color" content="#F7F2E5">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   :root{
-    --paper:#efe7d7; --paper2:#e5dbc7; --ink:#241d15; --ink2:#4a3f33;
-    --tea:#6b4b2a; --red:#b23a2b; --green:#43604b; --amber:#d09a3c; --line:#c9bda3;
+    --paper:#F7F2E5; --paper2:#F2ECDC; --ink:#1C1A17; --ink2:#5A5348;
+    --line:#DCD3BE; --red:#D9482F; --green:#6EC13C; --amber:#E9A93B; --tea:#2F6B4F;
     --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-    --serif:"Songti SC","STSong","Noto Serif SC",serif;
-    --mono:ui-monospace,"SF Mono",Menlo,monospace;
+    --serif:"Songti SC","STSong",serif;
+    --mono:ui-monospace,"SF Mono",Menlo,"Courier New",monospace;
   }
   html,body{height:100%}
   body{
     font-family:var(--sans); color:var(--ink);
-    background:
-      radial-gradient(circle at 20% 10%, rgba(208,154,60,.10), transparent 45%),
-      radial-gradient(circle at 85% 80%, rgba(67,96,75,.10), transparent 50%),
-      var(--paper);
-    background-attachment:fixed;
+    background:#FCFBF7;
     -webkit-font-smoothing:antialiased;
+    overflow:hidden;
   }
-  /* 纸纹 */
   body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
-    background-image:
-      repeating-linear-gradient(90deg, rgba(120,100,70,.045) 0 1px, transparent 1px 3px),
-      repeating-linear-gradient(0deg, rgba(120,100,70,.035) 0 1px, transparent 1px 4px);
+    content:"";position:fixed;left:0;right:0;top:0;height:3px;background:var(--red);z-index:40;
   }
-  .deck{position:relative;z-index:1;height:100vh;overflow-y:auto;scroll-snap-type:y proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
-  section{
-    min-height:100vh; scroll-snap-align:start;
-    display:flex; flex-direction:column; justify-content:center;
-    padding:64px 22px 120px; position:relative;
-  }
-  .wrap{width:100%;max-width:760px;margin:0 auto}
-
-  /* ============ 通用零件 ============ */
-  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--tea);text-transform:uppercase}
-  .tick{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--ink2)}
-  .tick b{width:22px;height:1px;background:var(--ink2);display:inline-block}
-  .sticker{
-    display:inline-block;padding:8px 14px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.06em;
-    box-shadow:0 6px 14px rgba(36,29,21,.14);
-  }
-  .s-red{background:var(--red);color:#fff;transform:rotate(-3deg)}
-  .s-green{background:var(--green);color:#f3eee1;transform:rotate(2.5deg)}
-  .s-amber{background:var(--amber);color:#2a1f10;transform:rotate(-1.5deg)}
-  .barcode{
-    height:34px;border-radius:2px;
-    background:repeating-linear-gradient(90deg,#241d15 0 2px,transparent 2px 5px,#241d15 5px 6px,transparent 6px 10px,#241d15 10px 13px,transparent 13px 16px);
-  }
-  .card{
-    background:#fffdf8;border:1px solid var(--line);border-radius:10px;
-    box-shadow:0 10px 26px rgba(36,29,21,.10);
-  }
-  .tape{
-    position:absolute;width:92px;height:26px;background:rgba(208,154,60,.35);
-    border-left:1px dashed rgba(255,255,255,.5);border-right:1px dashed rgba(255,255,255,.5);
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(110,193,60,.10), transparent 38%),
+      radial-gradient(circle at 88% 92%, rgba(217,72,47,.08), transparent 40%);
   }
 
-  /* ============ 01 封面 ============ */
-  #cover{align-items:center;text-align:center}
-  #cover .pass{width:100%;max-width:420px;position:relative;transform:rotate(-.6deg)}
-  .pass .sheet{
-    background:linear-gradient(180deg,#fffdf8,#f7f1e3);
-    border-radius:10px;border:1px solid #d8ccb2;overflow:hidden;
-    box-shadow:0 22px 50px rgba(36,29,21,.20), 0 2px 0 #fff inset;
-  }
-  .pass .head{padding:26px 22px 20px;border-bottom:1px dashed #cbbfa6;position:relative}
-  .pass .head .no{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:#98866a}
-  .pass .head h1{font-size:38px;line-height:1.16;font-weight:900;letter-spacing:-.5px;margin:12px 0 6px}
-  .pass .head h1 em{font-style:normal;color:var(--red)}
-  .pass .head p{font-size:13px;color:var(--ink2);line-height:1.7}
-  .pass .barcode-wrap{padding:0 22px 18px}
-  .pass .strip{padding:14px 22px;background:#241d15;color:#efe7d7;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.16em}
-  .pass .body{padding:22px}
-  .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-  .meta{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#98866a;margin-bottom:4px}
-  .val{font-size:15px;font-weight:700;line-height:1.5}
-  .cover-cta{
-    margin-top:26px;display:inline-flex;align-items:center;gap:10px;
-    background:#241d15;color:#f4ecdb;border:0;border-radius:999px;padding:14px 26px;
-    font-size:15px;font-weight:700;letter-spacing:.02em;cursor:pointer;
-    box-shadow:0 12px 24px rgba(36,29,21,.22);
-  }
-  .cover-cta:active{transform:translateY(1px)}
-  .cover-sub{margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:#98866a}
+  /* ===== 顶部标题 ===== */
+  .top{position:fixed;left:0;right:0;top:3px;z-index:30;text-align:center;padding:14px 16px 6px;pointer-events:none}
+  .top h1{font-size:19px;font-weight:800;letter-spacing:.02em}
+  .top p{margin-top:4px;font-size:11.5px;color:#8E8779;letter-spacing:.06em}
 
-  /* ============ 02 邀请 ============ */
-  h2.big{font-size:32px;line-height:1.3;font-weight:900;letter-spacing:-.4px;margin:16px 0 8px}
-  .quote{
-    font-family:var(--serif);font-size:21px;line-height:1.85;color:var(--ink);
-    border-left:3px solid var(--red);padding:6px 0 6px 16px;margin:22px 0;
+  /* ===== 书 ===== */
+  .stage{position:relative;z-index:10;height:100vh;display:flex;align-items:center;justify-content:center;padding:74px 14px 92px;overflow-y:auto}
+  .bookwrap{position:relative;width:100%;max-width:1140px}
+  .book{
+    position:relative;background:var(--paper);border:1px solid #E4DBC6;
+    border-radius:7px;box-shadow:0 26px 60px rgba(28,26,23,.18), 0 2px 0 #fff inset;
+    overflow:hidden;min-height:min(70vh, 640px);
+    display:grid;grid-template-columns:1fr 1fr;
+    transition:transform .38s cubic-bezier(.4,.1,.2,1), opacity .38s;
   }
-  .body-txt{font-size:15.5px;line-height:1.95;color:var(--ink2)}
-  .body-txt + .body-txt{margin-top:14px}
-  .body-txt b{color:var(--ink);font-weight:800}
+  .book.flip{transform:translateX(-26px) rotate(-.6deg);opacity:.25}
+  .book .left,.book .right{padding:30px 30px 34px;position:relative}
+  .book .left{border-right:1px dashed var(--line)}
+  .book .right{background:var(--paper2)}
+  /* 书外露出的拼贴边角 */
+  .bookwrap::before,.bookwrap::after{
+    content:"";position:absolute;z-index:0;border-radius:3px;
+  }
+  .bookwrap::before{
+    right:-14px;top:-16px;width:150px;height:96px;transform:rotate(7deg);
+    background:repeating-conic-gradient(from 0deg, rgba(217,72,47,.55) 0 25%, rgba(255,255,255,.6) 0 50%) 0 0/12px 12px;
+    box-shadow:0 8px 18px rgba(28,26,23,.14);
+  }
+  .bookwrap::after{
+    left:-12px;bottom:-18px;width:120px;height:120px;transform:rotate(-6deg);
+    background:linear-gradient(160deg,#6EC13C,#4E9A26);
+    box-shadow:0 10px 22px rgba(28,26,23,.16);
+  }
+  /* 页边 */
+  .book::after{
+    content:"";position:absolute;right:-7px;top:8px;bottom:8px;width:7px;border-radius:0 4px 4px 0;
+    background:repeating-linear-gradient(90deg,#EFE7D5 0 1px,#DCD3BE 1px 2px);
+  }
+  .book::before{
+    content:"";position:absolute;left:-7px;top:8px;bottom:8px;width:7px;border-radius:4px 0 0 4px;
+    background:repeating-linear-gradient(90deg,#DCD3BE 0 1px,#EFE7D5 1px 2px);
+  }
 
-  /* ============ 03 议程 ============ */
-  .sched{position:relative;margin-top:24px;padding-left:16px;border-left:1px dashed var(--line)}
-  .slot{position:relative;padding:0 0 20px 18px}
-  .slot::before{content:"";position:absolute;left:-21px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--tea)}
-  .slot.key::before{background:var(--red);border-color:var(--red);width:11px;height:11px;left:-22px}
-  .slot .t{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#98866a}
-  .slot .n{font-size:16px;font-weight:800;margin:3px 0 3px}
-  .slot .d{font-size:13.5px;line-height:1.7;color:var(--ink2)}
-  .slot.key .n{color:var(--red)}
+  /* ===== 拼贴零件 ===== */
+  .tape{position:absolute;width:74px;height:22px;opacity:.95;
+    background:repeating-conic-gradient(from 0deg, rgba(217,72,47,.5) 0 25%, rgba(255,255,255,.55) 0 50%) 0 0/10px 10px;}
+  .sticker{display:inline-block;padding:6px 11px;border-radius:4px;font-size:11px;font-weight:800;letter-spacing:.04em;box-shadow:0 4px 10px rgba(28,26,23,.14)}
+  .s-green{background:var(--green);color:#12200A;transform:rotate(-2deg)}
+  .s-red{background:var(--red);color:#fff;transform:rotate(2deg)}
+  .s-amber{background:var(--amber);color:#2A1D07;transform:rotate(-1.4deg)}
+  .s-black{background:#1C1A17;color:#F7F2E5;transform:rotate(1.6deg)}
+  .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:#9A917E;text-transform:uppercase}
+  .barcode{height:30px;border-radius:1px;
+    background:repeating-linear-gradient(90deg,#1C1A17 0 2px,transparent 2px 4px,#1C1A17 4px 5px,transparent 5px 9px,#1C1A17 9px 12px,transparent 12px 14px)}
+  .polaroid{background:#fff;padding:9px 9px 30px;border:1px solid #E7DFCC;box-shadow:0 8px 20px rgba(28,26,23,.13);position:relative}
+  .polaroid .ph{background:linear-gradient(160deg,#E8E0CC,#CFC4A9);display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:#8C8266}
+  .polaroid .cap{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:10.5px;color:#7C7466;letter-spacing:.06em}
+  .stamp{width:78px;height:78px;border:2px solid var(--red);border-radius:50%;color:var(--red);
+    display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;font-weight:800;line-height:1.35;
+    transform:rotate(-11deg);letter-spacing:.06em;opacity:.9}
+  .big{font-size:40px;line-height:1.14;font-weight:900;letter-spacing:-.5px}
+  .big em{font-style:normal;color:var(--red)}
+  .body{font-size:13.5px;line-height:1.85;color:var(--ink2)}
+  .body + .body{margin-top:9px}
+  .body b{color:var(--ink);font-weight:800}
+  .hr{height:1px;background:var(--line);margin:16px 0}
+  .dash{border-top:1px dashed var(--line);margin:14px 0}
 
-  /* ============ 04 带走 / 票根 ============ */
-  .tickets{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
-  @media(min-width:640px){.tickets{grid-template-columns:1fr 1fr}}
-  .tk{
-    position:relative;background:#fffdf8;border:1px solid var(--line);border-radius:8px;padding:16px 16px 16px 18px;
-    box-shadow:0 8px 18px rgba(36,29,21,.08);
-  }
-  .tk::after{
-    content:"";position:absolute;right:-1px;top:10px;bottom:10px;width:1px;
-    background:repeating-linear-gradient(180deg,#cbbfa6 0 4px,transparent 4px 9px);
-  }
-  .tk .num{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--red)}
-  .tk .h{font-size:17px;font-weight:900;margin:6px 0 5px}
-  .tk .b{font-size:13px;line-height:1.7;color:var(--ink2)}
+  /* 票根 */
+  .ticket{position:relative;background:#fff;border:1px solid #E4DBC6;border-radius:5px;display:flex;align-items:stretch;box-shadow:0 6px 16px rgba(28,26,23,.08)}
+  .ticket .m{padding:11px 13px;flex:1}
+  .ticket .stub{width:86px;border-left:1px dashed #D8CFB8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px}
+  .ticket .t1{font-size:19px;font-weight:900;letter-spacing:-.2px}
+  .ticket .t2{font-size:11px;color:#7C7466;margin-top:4px;line-height:1.5}
+  .ticket .barcode{width:64px;height:24px}
 
-  /* ============ 05 规矩 ============ */
-  .rules{margin-top:22px;display:grid;gap:12px}
-  .rule{background:#241d15;color:#efe7d7;border-radius:8px;padding:18px 18px;display:flex;gap:14px;align-items:flex-start}
-  .rule .idx{font-family:var(--serif);font-size:26px;color:var(--amber);line-height:1}
-  .rule .h{font-size:15.5px;font-weight:800;margin-bottom:4px;color:#fdf6e6}
-  .rule .b{font-size:13px;line-height:1.7;color:#b9ac93}
-  .threeline{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
-  .pill{border:1px solid var(--tea);color:var(--tea);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700}
+  /* 黑页 */
+  .dark{background:#16130F !important;color:#EBE3D2}
+  .dark .lbl{color:#8C8069}
+  .dark .body{color:#B5A88F}
+  .dark .big{color:#F7F2E5}
+  .dark .big em{color:var(--amber)}
+  .dark .hr{background:#3A342A}
+  .dark .dash{border-top-color:#3A342A}
 
-  /* ============ 06 报名 ============ */
-  #join{background:#241d15;color:#efe7d7}
-  #join .kicker{color:var(--amber)}
-  #join h2.big{color:#fdf6e6}
-  #join .body-txt{color:#b9ac93}
-  .join-box{margin-top:26px;background:#2e2519;border:1px solid #4a3f2e;border-radius:10px;padding:22px}
-  .join-box .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:#8b7c60}
-  .join-box ol{margin:14px 0 0 18px;color:#e6dbc4;font-size:14px;line-height:2}
-  .cta{
-    margin-top:22px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
-    background:var(--red);color:#fff;border:0;border-radius:10px;padding:18px;font-size:16px;font-weight:900;
-    letter-spacing:.04em;cursor:pointer;box-shadow:0 14px 30px rgba(178,58,43,.35);
-  }
-  .qr{width:132px;height:132px;margin:22px auto 0;border:1px dashed #6b5b42;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#8b7c60;line-height:1.7;font-family:var(--mono);letter-spacing:.1em}
-  .sig{margin-top:26px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:#7a6b52}
+  /* 时间表 */
+  .tl{position:relative;margin-top:10px;padding-left:6px}
+  .tl .row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;position:relative}
+  .tl .tm{font-family:var(--mono);font-size:12px;font-weight:700;width:46px;flex:0 0 46px;padding-top:2px}
+  .tl .dot{width:9px;height:9px;border-radius:50%;border:2px solid var(--tea);flex:0 0 9px;margin-top:5px;background:var(--paper)}
+  .tl .row.key .dot{background:var(--red);border-color:var(--red)}
+  .tl .tx{flex:1;font-size:13px;line-height:1.5}
+  .tl .tx b{font-weight:800}
+  .tl .tx span{display:block;font-size:11.5px;color:#8E8779;margin-top:2px}
+  .tl .dur{font-family:var(--mono);font-size:10px;background:#1C1A17;color:#F7F2E5;border-radius:99px;padding:2px 7px;align-self:center}
 
-  /* ============ 导航 ============ */
-  .nav{
-    position:fixed;left:0;right:0;bottom:0;z-index:20;
-    display:flex;align-items:center;justify-content:center;gap:14px;
-    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg,rgba(239,231,215,0),rgba(239,231,215,.92) 42%);
-    backdrop-filter:blur(6px);
+  /* 高亮块 */
+  .hl{background:var(--green);color:#12200A;border-radius:4px;padding:12px 14px;font-size:13.5px;line-height:1.6;font-weight:700}
+  .hl b{font-weight:900}
+  .hl-red{background:var(--red);color:#fff}
+
+  /* 目录 + 翻页 */
+  .index{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .index span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;border-bottom:1px solid currentColor;padding-bottom:1px;color:var(--ink)}
+  .index span i{font-style:normal;color:#9A917E}
+
+  .navbtn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;
+    background:#fff;border:1px solid #E4DBC6;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;box-shadow:0 4px 12px rgba(28,26,23,.10);color:#5A5348;font-size:16px;z-index:20;user-select:none}
+  .navbtn.prev{left:-46px}
+  .navbtn.next{right:-46px}
+  .navbtn[disabled]{opacity:.28;cursor:default}
+
+  .nextpill{position:absolute;right:16px;bottom:14px;background:#1C1A17;color:#F7F2E5;border-radius:99px;
+    padding:8px 13px;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;z-index:15}
+  .nextpill:active{transform:translateY(1px)}
+
+  /* ===== 底部目录条 ===== */
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 12px calc(12px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    background:linear-gradient(180deg,rgba(252,251,247,0),rgba(252,251,247,.96) 46%)}
+  .dock .dotnav{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .dock button{border:0;background:none;font-family:var(--sans);font-size:12px;color:#9A917E;padding:5px 7px;cursor:pointer;letter-spacing:.04em;border-radius:5px}
+  .dock button.on{color:#1C1A17;font-weight:800;background:#EFE9D9}
+  .dock .arr{width:26px;height:26px;border-radius:50%;border:1px solid #E4DBC6;background:#fff;color:#7C7466;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer}
+  .pageno{position:fixed;right:14px;bottom:calc(56px + env(safe-area-inset-bottom));z-index:35;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#A79E8A}
+
+  /* 折角封面 */
+  .fold{position:absolute;inset:0;background:linear-gradient(160deg,#EDE4CE,#DED2B4);z-index:18;border-radius:7px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .7s cubic-bezier(.4,.05,.2,1),opacity .5s;
+    box-shadow:inset 0 0 60px rgba(160,142,104,.35)}
+  .fold::after{content:"";position:absolute;right:0;bottom:0;border-width:0 0 34px 34px;border-style:solid;border-color:transparent transparent #C9BC9C transparent;filter:drop-shadow(-2px -2px 3px rgba(0,0,0,.12))}
+  .fold .inner{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:26px}
+  /* 封面拼贴 */
+  .cv-lab{
+    position:relative;background:#fff;border:1px solid #E7DFCC;border-radius:4px;padding:26px 30px 20px;
+    box-shadow:0 14px 30px rgba(28,26,23,.16);transform:rotate(-1.6deg);max-width:430px;width:100%;
   }
-  .nav button{
-    border:0;background:none;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
-    color:#8b7c60;cursor:pointer;padding:6px 4px;
+  .cv-lab .k{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:#9A917E}
+  .cv-lab h2{margin:12px 0 8px;font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1.08}
+  .cv-lab h2 em{font-style:normal;color:var(--red)}
+  .cv-lab p{font-size:13.5px;color:#6E6754;line-height:1.7}
+  .cv-lab .bc{margin-top:16px;height:28px;
+    background:repeating-linear-gradient(90deg,#1C1A17 0 2px,transparent 2px 5px,#1C1A17 5px 6px,transparent 6px 10px,#1C1A17 10px 13px,transparent 13px 17px)}
+  .cv-date{
+    position:absolute;right:6%;top:16%;transform:rotate(6deg);
+    background:var(--red);color:#fff;border-radius:6px;padding:12px 14px;text-align:center;
+    box-shadow:0 10px 22px rgba(217,72,47,.32);
   }
-  .nav button.on{color:var(--ink);font-weight:700}
-  .nav .arrow{border:1px solid var(--line);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#8b7c60}
-  .pageno{position:fixed;right:14px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:20;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#a2917a}
+  .cv-date b{display:block;font-size:26px;font-weight:900;letter-spacing:-.5px;line-height:1}
+  .cv-date span{display:block;font-size:10px;letter-spacing:.14em;margin-top:6px;opacity:.92}
+  .cv-photo{
+    position:absolute;left:6%;bottom:12%;width:120px;transform:rotate(-5deg);
+    background:#fff;padding:8px 8px 26px;box-shadow:0 12px 26px rgba(28,26,23,.20);
+  }
+  .cv-photo .im{height:86px;background:linear-gradient(160deg,#E8E0CC,#CFC4A9);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:30px;color:#8C8266}
+  .cv-photo .cp{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:9.5px;color:#7C7466;letter-spacing:.05em}
+  .cv-go{
+    position:absolute;right:7%;bottom:13%;display:inline-flex;align-items:center;gap:8px;
+    background:#1C1A17;color:#F7F2E5;border-radius:99px;padding:13px 22px;font-size:13.5px;font-weight:800;
+    box-shadow:0 12px 24px rgba(28,26,23,.26);
+  }
+  .cv-tape1{position:absolute;left:16%;top:9%;width:96px;height:26px;transform:rotate(-8deg);
+    background:repeating-conic-gradient(from 0deg, rgba(110,193,60,.55) 0 25%, rgba(255,255,255,.65) 0 50%) 0 0/12px 12px;box-shadow:0 4px 10px rgba(28,26,23,.12)}
+  .cv-tape2{position:absolute;right:22%;top:6%;width:74px;height:22px;transform:rotate(11deg);
+    background:repeating-conic-gradient(from 0deg, rgba(217,72,47,.5) 0 25%, rgba(255,255,255,.65) 0 50%) 0 0/10px 10px}
+  .fold.open{transform:translateX(-46%) rotate(-4deg);opacity:0;pointer-events:none}
+
+  /* ===== 手机 ===== */
+  @media (max-width:820px){
+    .top h1{font-size:15px} .top p{font-size:10.5px}
+    .stage{padding:62px 10px 96px;align-items:flex-start}
+    .book{grid-template-columns:1fr;min-height:calc(100vh - 150px)}
+    .book .left{border-right:0;border-bottom:1px dashed var(--line);padding:20px 18px 22px}
+    .book .right{padding:20px 18px 26px}
+    .navbtn.prev{left:2px} .navbtn.next{right:2px}
+    .navbtn{background:rgba(255,255,255,.9)}
+    .big{font-size:30px}
+    .stamp{width:64px;height:64px;font-size:9.5px}
+    .cv-lab{padding:20px 18px 16px;transform:rotate(-1deg)}
+    .cv-lab h2{font-size:30px}
+    .cv-lab p{font-size:12px}
+    .cv-date{right:2%;top:12%;padding:9px 10px}
+    .cv-date b{font-size:19px}
+    .cv-photo{width:82px;left:2%;bottom:9%;padding:6px 6px 20px}
+    .cv-photo .im{height:58px;font-size:22px}
+    .cv-go{right:2%;bottom:9%;padding:10px 15px;font-size:12px}
+    .cv-tape1{left:6%;top:6%;width:66px;height:20px}
+    .cv-tape2{right:14%;top:4%;width:52px;height:16px}
+    .bookwrap::before{right:-8px;top:-10px;width:96px;height:66px}
+    .bookwrap::after{left:-6px;bottom:-12px;width:74px;height:74px}
+    .dock{gap:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+    .dock button{font-size:0;width:7px;height:7px;border-radius:50%;background:#D8CFB8;padding:0;transition:all .22s}
+    .dock button.on{width:22px;border-radius:99px;background:#1C1A17}
+    .pageno{bottom:calc(48px + env(safe-area-inset-bottom))}
+  }
 </style>
 </head>
 <body>
-<div class="deck" id="deck">
+<div class="glow"></div>
 
-  <!-- 01 封面 -->
-  <section id="cover">
-    <div class="wrap">
-      <div class="pass">
-        <div class="tape" style="left:-16px;top:-13px"></div>
-        <div class="tape" style="right:-14px;top:34px;transform:rotate(28deg);background:rgba(67,96,75,.28)"></div>
-        <div class="sheet">
-          <div class="head">
-            <div class="no">YINCHAJU · PASS BOOK · NO.002</div>
-            <h1>一款茶，<br>七个<em>平台</em></h1>
-            <p>带一款你自己的茶来，<br>走的时候它已经能发了。</p>
-          </div>
-          <div class="barcode-wrap"><div class="barcode"></div></div>
-          <div class="strip"><span>煮茶论 AI · 第二期</span><span>12 席</span></div>
-          <div class="body">
-            <div class="row">
-              <div style="flex:1"><div class="meta">DATE</div><div class="val">X 月 X 日 · 周六</div></div>
-              <div style="flex:1"><div class="meta">TIME</div><div class="val">14:00 — 16:30</div></div>
-            </div>
-            <div class="row">
-              <div style="flex:1"><div class="meta">PLACE</div><div class="val">XX 茶室</div></div>
-              <div style="flex:1"><div class="meta">BRING</div><div class="val">一款茶 + 手机</div></div>
-            </div>
-            <div class="row" style="margin-bottom:0">
-              <span class="sticker s-red">不推销 · 不空谈</span>
-              <span class="sticker s-green">只做给你看</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <button class="cover-cta" onclick="go(1)">翻开看看 <span>→</span></button>
-      <div class="cover-sub">拖不动也没关系 · 往下划</div>
-    </div>
-  </section>
-
-  <!-- 02 邀请 -->
-  <section id="invite">
-    <div class="wrap">
-      <div class="tick"><b></b>01 / 为什么办这一场</div>
-      <h2 class="big">茶行业最不缺好茶，<br>缺的是把一款茶讲清楚的能力。</h2>
-      <div class="quote">一款茶，跟老客户讲、跟新客户讲、跟经销商讲、拍短视频讲、写朋友圈讲——五个版本。你有那么多张嘴吗？</div>
-      <p class="body-txt">上一期我们干的是"看见"：每个人跟 AI 聊一轮，看看这东西到底有多快。有人当场说了一句"那我以后不用求人了"。</p>
-      <p class="body-txt">这一期换个做法：<b>不讲 AI 有多厉害，直接动手。</b>你带一款正在卖、或者正要推的茶来，两个半小时，我做一个环节，你跟着做一个环节。</p>
-      <p class="body-txt">不用懂技术，不用带电脑。带一款茶和你的手机就够。</p>
-      <div class="row" style="margin-top:22px">
-        <span class="sticker s-amber">10–12 人，围一席茶</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 议程 -->
-  <section id="agenda">
-    <div class="wrap">
-      <div class="tick"><b></b>02 / 那天怎么过</div>
-      <h2 class="big">14:00 — 16:30</h2>
-      <div class="sched">
-        <div class="slot"><div class="t">14:00</div><div class="n">烧水 · 入席</div><div class="d">不签到、不桌牌，围坐。我泡第一泡。</div></div>
-        <div class="slot key"><div class="t">14:10 · 12′</div><div class="n">复盘第一泡</div><div class="d">上期来过的人，讲一句：回去用了什么、有没有用出结果。</div></div>
-        <div class="slot"><div class="t">14:22 · 10′</div><div class="n">开场：把话说透</div><div class="d">这一场只干一件事，说清楚它的边界。</div></div>
-        <div class="slot"><div class="t">14:32 · 10′</div><div class="n">演示一：一款茶的产品卡</div><div class="d">拿在场一位的茶，当场出 150 字产品描述 + 五个卖点。</div></div>
-        <div class="slot"><div class="t">14:42 · 12′</div><div class="n">演示二：九宫格与脚本</div><div class="d">同款茶，出九条朋友圈、两条短视频脚本、三个标题。</div></div>
-        <div class="slot key"><div class="t">14:54 · 15′</div><div class="n">现场点单</div><div class="d">每人一句话：我这茶最难讲清楚的是哪一点。</div></div>
-        <div class="slot"><div class="t">15:09 · 15′</div><div class="n">茶歇 · 第二泡</div><div class="d">不谈正事，就是喝茶认人。</div></div>
-        <div class="slot key"><div class="t">15:24 · 35′</div><div class="n">自己上手</div><div class="d">两人一机，做出自己的产品卡和九宫格，存进自己手机。</div></div>
-        <div class="slot"><div class="t">15:59 · 15′</div><div class="n">当场拍一条</div><div class="d">选两位，手机拍 15 秒，现场放给大家看。</div></div>
-        <div class="slot"><div class="t">16:14 · 8′</div><div class="n">红线</div><div class="d">年份、山头、认证——AI 敢编，你敢赔。</div></div>
-        <div class="slot"><div class="t">16:22</div><div class="n">收尾 · 合影</div><div class="d">只说一句：想听第三期的，群里说一声。</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 带走 -->
-  <section id="take">
-    <div class="wrap">
-      <div class="tick"><b></b>03 / 散场时你手机里有什么</div>
-      <h2 class="big">四样东西，当天带走。</h2>
-      <div class="tickets">
-        <div class="tk"><div class="num">ITEM 01</div><div class="h">你自己那款茶的内容包</div><div class="b">产品卡 + 九条朋友圈 + 两条短视频脚本 + 三个标题，存在你自己的手机里。</div></div>
-        <div class="tk"><div class="num">ITEM 02</div><div class="h">一张一周内容表</div><div class="b">周一到周日发什么、发哪个平台、拍什么画面。一个人一天不超过 20 分钟。</div></div>
-        <div class="tk"><div class="num">ITEM 03</div><div class="h">一条 15 秒成片</div><div class="b">现场拍的，散场就能发。发出去的时候记得带上门店定位。</div></div>
-        <div class="tk"><div class="num">ITEM 04</div><div class="h">一张红线卡片</div><div class="b">A6 纸卡：三件不能让 AI 干的事。压在收银台下面，比记在脑子里管用。</div></div>
-      </div>
-      <div class="row" style="margin-top:22px"><span class="sticker s-green">不是听会，是做工</span></div>
-    </div>
-  </section>
-
-  <!-- 05 规矩 -->
-  <section id="rules">
-    <div class="wrap">
-      <div class="tick"><b></b>04 / 三条规矩</div>
-      <h2 class="big">来了就守这三条。</h2>
-      <div class="rules">
-        <div class="rule"><div class="idx">一</div><div><div class="h">不推销</div><div class="b">不卖课、不卖软件、不推代运营。谁推销，下一期不叫他。</div></div></div>
-        <div class="rule"><div class="idx">二</div><div><div class="h">不空谈</div><div class="b">不讲"AI 会颠覆一切"。只讲你这个环节，这周可以怎么做。</div></div></div>
-        <div class="rule"><div class="idx">三</div><div><div class="h">不泄密</div><div class="b">现场全程录制做内容。但你的经营数据、客户名字、价格，对外一律匿名。</div></div></div>
-      </div>
-      <div class="threeline">
-        <span class="pill">年份不让 AI 编</span>
-        <span class="pill">山头不让 AI 编</span>
-        <span class="pill">认证不让 AI 编</span>
-      </div>
-      <p class="body-txt" style="margin-top:18px">AI 写的东西，署名是你。所以每一句，都要你自己认。</p>
-    </div>
-  </section>
-
-  <!-- 06 报名 -->
-  <section id="join">
-    <div class="wrap">
-      <div class="tick"><b></b>05 / 报名</div>
-      <h2 class="big">12 席，报满为止。</h2>
-      <p class="body-txt">卖茶的、开馆的、做品牌的、做陈皮茶具的、教茶的，都可以来。唯一的门槛：手里得有一款真茶。</p>
-      <div class="join-box">
-        <div class="lbl">报名前，回答我三句话</div>
-        <ol>
-          <li>你手上最想推出去的是哪款茶？</li>
-          <li>这款茶最难跟客户讲清楚的，是哪一点？</li>
-          <li>最近一个月，你自己发过几条内容？谁在发？</li>
-        </ol>
-      </div>
-      <button class="cta" onclick="location.href='#join'">加我微信报名</button>
-      <div class="qr">报名二维码<br>（贴你的微信码）</div>
-      <div class="sig">醒茶局 · 煮茶论 AI ｜ 第二期</div>
-    </div>
-  </section>
-
+<div class="top">
+  <h1>煮茶论 AI · 第二期</h1>
+  <p id="subtitle">拖动书页或点右下角翻页 · 12 席茶会</p>
 </div>
 
-<nav class="nav" id="nav">
-  <span class="arrow" onclick="go(cur-1)">‹</span>
-  <button data-i="0">封面</button>
-  <button data-i="1">邀请</button>
-  <button data-i="2">议程</button>
-  <button data-i="3">带走</button>
-  <button data-i="4">规矩</button>
-  <button data-i="5">报名</button>
-  <span class="arrow" onclick="go(cur+1)">›</span>
-</nav>
-<div class="pageno" id="pageno">1 / 6</div>
+<div class="stage">
+  <div class="bookwrap">
+    <div class="navbtn prev" id="prev">‹</div>
+    <div class="navbtn next" id="next">›</div>
+    <div class="book" id="book">
+      <div class="left" id="pl"></div>
+      <div class="right" id="pr"></div>
+      <div class="fold" id="fold">
+        <div class="inner">
+          <div class="cv-tape1"></div>
+          <div class="cv-tape2"></div>
+          <div class="cv-lab">
+            <div class="k">YINCHAJU · PASS BOOK · NO.002</div>
+            <h2>一款茶，<br>七个<em>平台</em></h2>
+            <p>带一款你自己的茶来，<br>走的时候它已经能发了。</p>
+            <div class="bc"></div>
+          </div>
+          <div class="cv-date"><b>12/X</b><span>周六 · 下午</span></div>
+          <div class="cv-photo"><div class="im">茶</div><div class="cp">陈永强 · 主讲</div></div>
+          <div class="cv-go">翻开看看 →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dock">
+  <div class="arr" id="dprev">‹</div>
+  <div class="dotnav" id="dots"></div>
+  <div class="arr" id="dnext">›</div>
+</div>
+<div class="pageno" id="pageno">1 / 9</div>
 
 <script>
-  var secs = [].slice.call(document.querySelectorAll('section'));
-  var deck = document.getElementById('deck');
-  var cur = 0;
-  function go(i){
-    if(i<0||i>=secs.length) return;
-    cur=i;
-    secs[i].scrollIntoView({behavior:'smooth'});
-    paint();
+const PAGES = [
+  /* 1 · 邀请 */
+  {
+    key:"邀请",
+    left:`
+      <div class="lbl">NO.002 · 你被邀请了</div>
+      <div style="display:flex;gap:16px;align-items:flex-start;margin-top:14px">
+        <div class="polaroid" style="width:112px;transform:rotate(-2.6deg);flex:0 0 112px">
+          <div class="ph" style="height:100px;font-size:30px">茶</div>
+          <div class="cap">陈永强 · 主讲</div>
+        </div>
+        <div style="flex:1">
+          <div class="big" style="font-size:27px">把这壶茶煮开，<br>再聊<em>AI</em>。</div>
+          <div class="body" style="margin-top:8px;font-size:12.5px">第二期不讲 AI 有多厉害。带一款你在卖的茶来，两个半小时，当场做成能发的东西。</div>
+        </div>
+      </div>
+      <div class="hr" style="margin:12px 0"></div>
+      <div class="ticket">
+        <div class="m">
+          <div class="t1" style="font-size:17px">X 月 X 日 · 周六</div>
+          <div class="t2">14:00 入场 · 14:10 开席　XX 茶室 · 12 席</div>
+        </div>
+        <div class="stub">
+          <span class="sticker s-red" style="font-size:10px">报名中</span>
+          <div class="barcode"></div>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:7px;align-items:center">
+        <span class="sticker s-green">不推销</span>
+        <span class="sticker s-amber">不空谈</span>
+        <span class="sticker s-black">只做给你看</span>
+      </div>
+      <div style="margin-top:12px;background:var(--green);border-radius:4px;padding:10px 13px;transform:rotate(-1.2deg);box-shadow:0 6px 14px rgba(110,193,60,.28)">
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:#12200A;opacity:.7">INDEX / 目录</div>
+        <div style="margin-top:4px;font-size:12.5px;font-weight:800;line-height:1.8;color:#12200A">
+          带走 <span style="font-weight:500">/ 01</span>　当天 <span style="font-weight:500">/ 02</span><br>
+          规矩 <span style="font-weight:500">/ 03</span>　报名 <span style="font-weight:500">/ 04</span>
+        </div>
+      </div>
+    `,
+    darkRight:true,
+    right:`
+      <div class="lbl">WHAT YOU TAKE · 散场时你手机里有什么</div>
+      <div style="margin-top:12px;font-size:26px;font-weight:900;line-height:1.25">不是听会，<br>是<em style="font-style:normal;color:var(--red)">做工</em>。</div>
+      <div style="display:flex;align-items:flex-end;gap:10px;margin-top:16px">
+        <div style="font-size:74px;font-weight:900;line-height:.9;letter-spacing:-3px">4</div>
+        <div style="padding-bottom:8px;font-size:12px;color:#7C7466;line-height:1.45">样东西<br>当天带走</div>
+      </div>
+      <div class="hl" style="margin-top:14px"><b>产品卡</b>＋<b>九条朋友圈</b>＋<b>两条短视频脚本</b>＋<b>一条 15 秒成片</b>，全在你自己的手机里，散场就能发。</div>
+      <div class="body" style="margin-top:12px">上一期有人看着屏幕说了一句：<b>"那我以后不用求人了。"</b>这一期，这句话要落到你店里那款具体的茶上。</div>
+      <div style="position:absolute;right:22px;top:20px" class="stamp">第二期<br>只做十二席</div>
+      <div class="nextpill" data-go="1">下一页 · 带走什么 →</div>
+    `
+  },
+  /* 2 · 带走清单 */
+  {
+    key:"带走",
+    left:`
+      <div class="lbl">TAKEAWAY · 01 · 四样东西</div>
+      <div class="big" style="font-size:30px;margin-top:10px">散场时，<br>你手里有这些。</div>
+      <div class="ticket" style="margin-top:14px">
+        <div class="m"><div class="t1" style="font-size:15px">01 内容包</div><div class="t2">产品卡（150 字）＋五个卖点＋三条常见异议的答法</div></div>
+        <div class="stub"><span class="lbl">ITEM</span><b style="font-size:20px">01</b></div>
+      </div>
+      <div class="ticket" style="margin-top:9px">
+        <div class="m"><div class="t1" style="font-size:15px">02 一周内容表</div><div class="t2">周一到周日发什么、发哪、拍什么画面</div></div>
+        <div class="stub"><span class="lbl">ITEM</span><b style="font-size:20px">02</b></div>
+      </div>
+    `,
+    right:`
+      <div class="lbl">TAKEAWAY · 02 · 还有两样</div>
+      <div class="ticket" style="margin-top:14px">
+        <div class="m"><div class="t1" style="font-size:15px">03 一条 15 秒成片</div><div class="t2">现场拍的，散场就能发，带门店定位</div></div>
+        <div class="stub"><span class="lbl">ITEM</span><b style="font-size:20px">03</b></div>
+      </div>
+      <div class="ticket" style="margin-top:9px">
+        <div class="m"><div class="t1" style="font-size:15px">04 红线卡片</div><div class="t2">A6 纸卡：三件不能让 AI 干的事，压在收银台下面</div></div>
+        <div class="stub"><span class="lbl">ITEM</span><b style="font-size:20px">04</b></div>
+      </div>
+      <div class="hl hl-red" style="margin-top:16px">一个人一天 20 分钟，一周排满。<br><b>内容这件事，慢就是不做。</b></div>
+      <div class="body" style="margin-top:12px">带走的东西都存你自己手机里，不发群、不建文档。回去第一件事：发一条。</div>
+      <div class="nextpill" data-go="2">下一页 · 当天怎么过 →</div>
+    `
+  },
+  /* 3 · 议程 */
+  {
+    key:"当天",
+    left:`
+      <div class="lbl">RUN OF SHOW · X 月 X 日 · 下午</div>
+      <div class="big" style="font-size:29px;margin-top:8px">这一天怎么过</div>
+      <div class="tl">
+        <div class="row"><div class="tm">14:00</div><div class="dot"></div><div class="tx"><b>烧水 · 入席</b><span>不签到、不桌牌，围坐。我泡第一泡</span></div><div class="dur">10′</div></div>
+        <div class="row key"><div class="tm">14:10</div><div class="dot"></div><div class="tx"><b>复盘第一泡</b><span>上期来过的人讲一句：回去用了什么</span></div><div class="dur">12′</div></div>
+        <div class="row"><div class="tm">14:22</div><div class="dot"></div><div class="tx"><b>开场：把话说透</b><span>这一场只干一件事</span></div><div class="dur">10′</div></div>
+        <div class="row"><div class="tm">14:32</div><div class="dot"></div><div class="tx"><b>演示一：产品卡</b><span>拿在场一位的茶，当场出 150 字</span></div><div class="dur">10′</div></div>
+        <div class="row"><div class="tm">14:42</div><div class="dot"></div><div class="tx"><b>演示二：九宫格与脚本</b><span>九条朋友圈、两条脚本、三个标题</span></div><div class="dur">12′</div></div>
+        <div class="row key"><div class="tm">14:54</div><div class="dot"></div><div class="tx"><b>现场点单</b><span>每人一句：我这茶最难讲清的是哪点</span></div><div class="dur">15′</div></div>
+      </div>
+    `,
+    right:`
+      <div class="lbl">RUN OF SHOW · 后半场</div>
+      <div class="tl" style="margin-top:16px">
+        <div class="row"><div class="tm">15:09</div><div class="dot"></div><div class="tx"><b>茶歇 · 第二泡</b><span>不谈正事，就是喝茶认人</span></div><div class="dur">15′</div></div>
+        <div class="row key"><div class="tm">15:24</div><div class="dot"></div><div class="tx"><b>自己上手</b><span>两人一机，做出自己的产品卡和九宫格</span></div><div class="dur">35′</div></div>
+        <div class="row"><div class="tm">15:59</div><div class="dot"></div><div class="tx"><b>当场拍一条</b><span>选两位，手机拍 15 秒，现场放</span></div><div class="dur">15′</div></div>
+        <div class="row"><div class="tm">16:14</div><div class="dot"></div><div class="tx"><b>红线</b><span>年份、山头、认证——AI 敢编，你敢赔</span></div><div class="dur">8′</div></div>
+        <div class="row"><div class="tm">16:22</div><div class="dot"></div><div class="tx"><b>收尾 · 合影</b><span>只说一句：想听第三期的，群里说一声</span></div><div class="dur">10′</div></div>
+      </div>
+      <div class="hl" style="margin-top:16px">超时就砍拍摄和脚本。<b>复盘和上手这两段，死也不砍。</b></div>
+      <div class="nextpill" data-go="3">下一页 · 入席给你这些 →</div>
+    `
+  },
+  /* 4 · 入席给你 */
+  {
+    key:"茶席",
+    left:`
+      <div class="lbl">WELCOME KIT · 入席就给你</div>
+      <div class="big" style="font-size:28px;margin-top:8px">三样东西，<br>摆在你的席位上。</div>
+      <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+        <div class="polaroid" style="width:calc(50% - 6px);transform:rotate(-2deg)">
+          <div class="ph" style="height:86px;font-size:22px">提问卡</div>
+          <div class="cap">写下：我这茶最难讲清的一点</div>
+        </div>
+        <div class="polaroid" style="width:calc(50% - 6px);transform:rotate(1.8deg)">
+          <div class="ph" style="height:86px;font-size:22px">红线卡</div>
+          <div class="cap">A6 纸卡，散场带走</div>
+        </div>
+      </div>
+      <div class="ticket" style="margin-top:14px">
+        <div class="m"><div class="t1" style="font-size:15px">一泡茶，从我手里开始</div><div class="t2">第一泡我泡，后面自己动手。茶不是背景板，茶是让人慢下来的那个东西。</div></div>
+        <div class="stub"><span class="sticker s-amber" style="font-size:9.5px">免费</span></div>
+      </div>
+    `,
+    right:`
+      <div class="lbl">BRING · 你要带来的</div>
+      <div class="big" style="font-size:26px;margin-top:8px">一款真茶，<br>和你的手机。</div>
+      <div class="body" style="margin-top:12px">不用带电脑，不用懂技术。<b>别带你最贵的那款</b>——带一款你真心想推、但一直讲不清的。讲不清的那款，这一场才有价值。</div>
+      <div class="hr"></div>
+      <div class="lbl">WHO · 谁适合来</div>
+      <div style="margin-top:10px;font-size:13px;line-height:2">
+        茶叶店 / 茶馆 / 茶空间主理人<br>
+        茶品牌 / 茶厂 / 经销商<br>
+        陈皮、茶具、茶艺老师<br>
+        想在店里用上 AI 的操盘手
+      </div>
+      <div class="sticker s-green" style="margin-top:14px">完全没用过 AI 也可以来</div>
+      <div class="nextpill" data-go="4">下一页 · 三条规矩 →</div>
+    `
+  },
+  /* 5 · 谁来过（社会证明） */
+  {
+    key:"来过",
+    left:`
+      <div class="lbl">EPISODE 01 · 上一场</div>
+      <div class="big" style="font-size:29px;margin-top:8px">第一期，<br>来的是这些人。</div>
+      <div class="body" style="margin-top:12px">卖茶叶的、卖陈皮的、做茶具的、教茶的、茶馆主理人、茶品牌负责人——十来个人，围一席茶，每人跟 AI 聊了一轮自己的问题。</div>
+      <div class="dash"></div>
+      <div class="lbl">WHO CAME · 结构</div>
+      <div style="margin-top:8px;font-size:13px;line-height:2">
+        4–5 位 · 茶叶店 / 茶馆<br>
+        3 位 · 茶品牌 / 茶厂 / 经销商<br>
+        2 位 · 陈皮、茶具、茶艺老师<br>
+        1 位 · 懂 AI 但不做茶的人
+      </div>
+      <div class="sticker s-black" style="margin-top:14px">刻意混搭，防同温层</div>
+    `,
+    right:`
+      <div class="lbl">WHAT THEY SAID · 现场原话</div>
+      <div style="margin-top:14px;font-family:var(--serif);font-size:19px;line-height:1.9">
+        "那我以后不用求人了。"<br><br>
+        "原来不用会打字那么快，说人话就行。"<br><br>
+        "我店里那些图，白拍了。"
+      </div>
+      <div class="hr"></div>
+      <div class="body">这些话不是我写的，是第一期现场录下来的。这一期我想让每个人散场时都能说出一句自己的。</div>
+      <div class="hl" style="margin-top:14px">带着一个真问题来，<b>带着一套能发的东西走。</b></div>
+      <div class="nextpill" data-go="5">下一页 · 三条规矩 →</div>
+    `
+  },
+  /* 6 · 规矩（黑页） */
+  {
+    key:"规矩",
+    left:`
+      <div class="lbl">HOUSE RULES · 三条规矩</div>
+      <div class="big" style="font-size:28px;margin-top:8px">来了就守<em>这三条</em>。</div>
+      <div style="margin-top:16px">
+        <div style="border-left:3px solid var(--red);padding-left:12px;margin-bottom:14px">
+          <div style="font-size:16px;font-weight:900">一 · 不推销</div>
+          <div class="body" style="margin-top:4px">不卖课、不卖软件、不推代运营。谁推销，下一期不叫他。</div>
+        </div>
+        <div style="border-left:3px solid var(--green);padding-left:12px;margin-bottom:14px">
+          <div style="font-size:16px;font-weight:900">二 · 不空谈</div>
+          <div class="body" style="margin-top:4px">不讲"AI 会颠覆一切"。只讲你这个环节，这周可以怎么做。</div>
+        </div>
+        <div style="border-left:3px solid var(--amber);padding-left:12px">
+          <div style="font-size:16px;font-weight:900">三 · 不泄密</div>
+          <div class="body" style="margin-top:4px">现场全程录制做内容。但你的经营数据、客户名字、价格，对外一律匿名。</div>
+        </div>
+      </div>
+    `,
+    right:`
+      <div class="lbl">RED LINE · 三件不能让 AI 干的事</div>
+      <div class="big" style="font-size:26px;margin-top:8px">AI 敢编，<br>你不敢赔。</div>
+      <div style="margin-top:16px;font-size:13.5px;line-height:2.1">
+        <b>01 年份和批次</b><br><span style="color:#8C8069">2003 说成 2004，一个数字赔掉一个老客户</span><br><br>
+        <b>02 山头和树龄</b><br><span style="color:#8C8069">它不知道老班章和小户赛差多少倍价钱</span><br><br>
+        <b>03 认证和检测</b><br><span style="color:#8C8069">有机、绿色食品、检测报告，写错一次是合规问题</span>
+      </div>
+      <div class="hl hl-red" style="margin-top:16px">AI 写的东西，<b>署名是你。</b></div>
+      <div class="nextpill" data-go="6" style="background:var(--red)">下一页 · 报名 →</div>
+    `,
+    darkLeft:true, darkRight:true
+  },
+  /* 7 · 报名 */
+  {
+    key:"报名",
+    left:`
+      <div class="lbl">SIGN UP · 12 席</div>
+      <div class="big" style="font-size:30px;margin-top:8px">报满为止。</div>
+      <div class="body" style="margin-top:12px">卖茶的、开馆的、做品牌的、做陈皮茶具的、教茶的，都能来。<b>唯一的门槛：手里得有一款真茶。</b></div>
+      <div class="dash"></div>
+      <div class="lbl">报名前，回我三句话</div>
+      <div style="margin-top:10px;font-size:13.5px;line-height:2">
+        1. 你最想推出去的是哪款茶？<br>
+        2. 它最难跟客户讲清楚的是哪一点？<br>
+        3. 最近一个月你发过几条内容，谁在发？
+      </div>
+      <div style="margin-top:16px;display:flex;gap:8px;align-items:center">
+        <span class="sticker s-green">席位 12</span>
+        <span class="sticker s-red">免费 · 需回三问</span>
+      </div>
+    `,
+    right:`
+      <div class="lbl">HOW · 怎么报</div>
+      <div class="big" style="font-size:24px;margin-top:10px">加我微信，<br>把三句话说清。</div>
+      <div style="margin-top:18px;display:flex;gap:16px;align-items:center">
+        <div style="width:118px;height:118px;flex:0 0 118px;border:1px dashed #C6BBA1;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px;color:#9A917E;line-height:1.7;font-family:var(--mono);letter-spacing:.08em">报名二维码<br>（贴微信码）</div>
+        <div class="body" style="flex:1">扫码加我，发一句"第二期报名"，把三个问题回我。报满就关。<br><br><b>地址定了单独发你。</b></div>
+      </div>
+      <div style="margin-top:18px;background:#1C1A17;color:#F7F2E5;border-radius:99px;padding:13px;text-align:center;font-size:13.5px;font-weight:800;cursor:pointer" id="copyBtn">点一下，复制报名格式 →</div>
+      <div style="margin-top:10px;font-size:11px;color:#9A917E;text-align:center">复制走，填好发我微信就行</div>
+      <div class="nextpill" data-go="7">下一页 · 最后 →</div>
+    `
+  },
+  /* 8 · 收尾 */
+  {
+    key:"最后",
+    left:`
+      <div class="lbl">LAST PAGE · 下次见</div>
+      <div class="big" style="font-size:30px;margin-top:10px">一席茶，<br>十二个人，<br>一个下午。</div>
+      <div class="body" style="margin-top:14px">这一期做完，第三期我们只看一件事：<b>谁回去真的发了。</b>发过的人讲，没发的人听。这才叫一伙人。</div>
+      <div class="hr"></div>
+      <div class="lbl">系列 · 三个阶段</div>
+      <div style="margin-top:8px;font-size:12.5px;line-height:1.9;color:#5A5348">
+        煮茶论 AI（第 1–3 期）· 看见<br>
+        醒茶局（第 4–6 期）· 拆自己的流程<br>
+        焙火计划（第 7–12 期）· 落地与复盘
+      </div>
+      <div class="dash"></div>
+      <div class="lbl">CONTACT · 找我</div>
+      <div style="margin-top:8px;font-size:12.5px;line-height:1.95;color:#5A5348">
+        主讲 · 陈永强（茶商报）<br>
+        场地 · XX 茶室（定了发你）<br>
+        时间 · X 月 X 日 14:00–16:30 ｜ 席位 · 12
+      </div>
+    `,
+    right:`
+      <div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+        <div style="font-family:var(--serif);font-size:26px;line-height:1.9">先把水烧开，<br>再说 AI 的事。</div>
+        <div class="stamp" style="margin-top:26px;width:110px;height:110px;font-size:12px">醒茶局<br>第二期<br>X 月 X 日</div>
+        <div class="lbl" style="margin-top:26px">煮茶论 AI · 第二期</div>
+        <div class="body" style="margin-top:12px;max-width:260px">茶行业最不缺好茶，缺的是把一款茶讲清楚的能力。</div>
+        <div style="margin-top:18px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center">
+          <span class="sticker s-black">不推销</span>
+          <span class="sticker s-green">不空谈</span>
+          <span class="sticker s-red">只做给你看</span>
+        </div>
+      </div>
+      <div class="nextpill" data-go="cover">回到封面 ↑</div>
+    `
   }
-  function paint(){
-    document.querySelectorAll('#nav button').forEach(function(b){
-      b.classList.toggle('on', +b.dataset.i === cur);
+];
+
+let cur = 0;
+const book = document.getElementById('book');
+const pl = document.getElementById('pl');
+const pr = document.getElementById('pr');
+const fold = document.getElementById('fold');
+const pageno = document.getElementById('pageno');
+const dots = document.getElementById('dots');
+const total = PAGES.length + 1; // 含封面
+
+// 目录
+PAGES.forEach((p,i)=>{
+  const b = document.createElement('button');
+  b.textContent = p.key;
+  b.onclick = ()=>goto(i+1);
+  dots.appendChild(b);
+});
+const coverBtn = document.createElement('button');
+coverBtn.textContent = '封面';
+coverBtn.onclick = ()=>goto(0);
+dots.insertBefore(coverBtn, dots.firstChild);
+
+function paint(){
+  pageno.textContent = (cur+1) + ' / ' + total;
+  [...dots.children].forEach((b,i)=> b.classList.toggle('on', i === cur));
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur >= total-1;
+  if(cur === 0){
+    fold.classList.remove('open');
+    pl.innerHTML = ''; pr.innerHTML = '';
+    pl.classList.remove('dark'); pr.classList.remove('dark');
+    document.getElementById('subtitle').textContent = '拖动封面翻开 · 12 席茶会 · 不推销 · 不空谈';
+  } else {
+    fold.classList.add('open');
+    const p = PAGES[cur-1];
+    pl.innerHTML = p.left; pr.innerHTML = p.right;
+    pl.classList.toggle('dark', !!(p.darkLeft || p.dark));
+    pr.classList.toggle('dark', !!(p.darkRight || p.dark));
+    document.getElementById('subtitle').textContent = '第 ' + (cur+1) + ' / ' + total + ' 页 · 拖动书页或点右下角翻页';
+    pr.querySelectorAll('[data-go]').forEach(el=>{
+      const v = el.dataset.go;
+      el.onclick = ()=> v === 'cover' ? goto(0) : goto(+v + 1);
     });
-    document.getElementById('pageno').textContent = (cur+1)+' / '+secs.length;
+    const cb = document.getElementById('copyBtn');
+    if(cb) cb.onclick = ()=>copyReg(cb);
   }
-  document.querySelectorAll('#nav button').forEach(function(b){
-    b.onclick = function(){ go(+b.dataset.i); };
-  });
-  deck.addEventListener('scroll', function(){
-    var h = deck.scrollTop, best=0, min=1e9;
-    secs.forEach(function(s,i){
-      var d = Math.abs(s.offsetTop - h);
-      if(d<min){min=d;best=i;}
-    });
-    if(best!==cur){cur=best;paint();}
-  }, {passive:true});
-  document.addEventListener('keydown', function(e){
-    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ') { e.preventDefault(); go(cur+1); }
-    if(e.key==='ArrowLeft'||e.key==='ArrowUp') { e.preventDefault(); go(cur-1); }
-  });
-  paint();
+}
+function goto(i){
+  if(i<0 || i>=total) return;
+  book.classList.add('flip');
+  setTimeout(()=>{
+    cur = i; paint();
+    book.classList.remove('flip');
+    document.querySelector('.stage').scrollTop = 0;
+  }, 200);
+}
+document.getElementById('prev').onclick = ()=>goto(cur-1);
+document.getElementById('next').onclick = ()=>goto(cur+1);
+document.getElementById('dprev').onclick = ()=>goto(cur-1);
+document.getElementById('dnext').onclick = ()=>goto(cur+1);
+fold.onclick = ()=>goto(1);
+book.addEventListener('click', e=>{
+  if(e.target.closest('.nextpill')||e.target.closest('button')) return;
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '){e.preventDefault();goto(cur+1);}
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();goto(cur-1);}
+});
+// 触摸左右滑
+let tx=0, ty=0;
+document.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+document.addEventListener('touchend', e=>{
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty;
+  if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)*1.6){ dx < 0 ? goto(cur+1) : goto(cur-1); }
+}, {passive:true});
+
+function copyReg(btn){
+  const msg = '报名 · 煮茶论 AI 第二期（一款茶，七个平台）\n1. 我最想推出去的茶：\n2. 它最难跟客户讲清楚的一点：\n3. 最近一个月我发过几条内容，谁在发：';
+  const done = ()=>{ const o=btn.textContent; btn.textContent='已复制 ✓ 发我微信就行'; btn.style.background='#2F6B4F'; setTimeout(()=>{btn.textContent=o;btn.style.background='';},2000); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(msg).then(done, fb); } else { fb(); }
+  function fb(){ const ta=document.createElement('textarea'); ta.value=msg; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');done();}catch(e){} document.body.removeChild(ta); }
+}
+
+paint();
 </script>
 </body>
 </html>
